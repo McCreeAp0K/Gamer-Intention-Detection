@@ -32,5 +32,21 @@
       "function_tag": "function_call",
       "observation_tag": "observation"
     }
+  },
+  "steamlite_router_json": {
+    "file_name": "llama-factory-json/train.jsonl",
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "conversations",
+      "system": "system"
+    }
+  },
+  "steamlite_router_json_eval": {
+    "file_name": "llama-factory-json/eval.jsonl",
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "conversations",
+      "system": "system"
+    }
   }
 }

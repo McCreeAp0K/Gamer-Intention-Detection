@@ -84,6 +84,22 @@ def to_llama_factory(rows):
     return out
 
 
+def to_llama_factory_json(rows):
+    """LLaMA-Factory sharegpt, but the assistant turn is a PLAIN TEXT gpt turn whose
+    value is the JSON tool call (or "none") — not a native function_call turn. This
+    trains the model to emit parseable JSON as ordinary text, which is far more
+    robust to serve (no tool-call parser needed) and trivial to score offline."""
+    out = []
+    for r in rows:
+        system, user, tool, args = parts(r)
+        value = "none" if tool is None else json.dumps(
+            {"name": tool, "arguments": args}, ensure_ascii=False)
+        out.append({"conversations": [{"from": "human", "value": user},
+                                       {"from": "gpt", "value": value}],
+                    "system": system})
+    return out
+
+
 def to_mlx(rows):
     """mlx_lm.lora chat format — tool call rendered as the assistant's content."""
     out = []
@@ -115,9 +131,12 @@ def main():
     train, evl = read("train.jsonl"), read("eval.jsonl")
 
     if args.to in ("llama-factory", "all"):
-        print("llama-factory/")
+        print("llama-factory/  (native tool_calls — Java integration variant)")
         write(to_llama_factory(train), HERE / "llama-factory" / "train.jsonl")
         write(to_llama_factory(evl), HERE / "llama-factory" / "eval.jsonl")
+        print("llama-factory-json/  (plain-JSON output — training + eval variant)")
+        write(to_llama_factory_json(train), HERE / "llama-factory-json" / "train.jsonl")
+        write(to_llama_factory_json(evl), HERE / "llama-factory-json" / "eval.jsonl")
 
     if args.to in ("mlx", "all"):
         # mlx_lm.lora expects train.jsonl / valid.jsonl in one directory.
