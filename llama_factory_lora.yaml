@@ -1,0 +1,54 @@
+# LLaMA-Factory LoRA config — tool-routing SFT for SteamLite's agent loop.
+#
+#   pip install "llamafactory[torch,metrics]"
+#   # register the dataset first (see dataset_info.json in this directory)
+#   llamafactory-cli train llama_factory_lora.yaml
+#
+# Runs on a single 16GB GPU (Colab T4 is enough for 1B + LoRA).
+
+### model
+model_name_or_path: meta-llama/Llama-3.2-1B-Instruct
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+# Attention + MLP projections. Tool routing is mostly a classification decision,
+# so rank 16 is ample — larger ranks overfit a ~900-sample set.
+lora_target: q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj
+
+### dataset
+dataset: steamlite_router
+dataset_dir: .
+template: llama3
+cutoff_len: 512          # router prompts are ~90 tokens; 512 is generous headroom
+max_samples: 100000
+overwrite_cache: true
+preprocessing_num_workers: 4
+
+### output
+output_dir: out/steamlite-router-lora
+logging_steps: 10
+save_steps: 100
+plot_loss: true
+overwrite_output_dir: true
+report_to: none
+
+### train
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 2
+learning_rate: 2.0e-4
+num_train_epochs: 3.0     # small set — more epochs memorises surface forms
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+bf16: true                # switch to fp16: true on T4 (no bf16 support)
+
+### eval
+eval_dataset: steamlite_router_eval
+per_device_eval_batch_size: 8
+eval_strategy: steps
+eval_steps: 50

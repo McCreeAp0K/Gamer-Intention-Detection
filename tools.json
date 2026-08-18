@@ -1,0 +1,52 @@
+[
+  {
+    "name": "search_games",
+    "description": "Search the SteamLite catalog for published games by title or tag. Use this to answer questions about available games, prices, and stock.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Keywords to match against title/tags"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Max results (1-10)"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "lookup_my_orders",
+    "description": "Look up the current user's recent orders and their status. Use for customer-service questions like 'where is my order' or 'did my payment go through'. Optionally filter by a specific orderNo.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "orderNo": {
+          "type": "string",
+          "description": "Optional exact order number to look up"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "web_search",
+    "description": "Search the web for the latest gaming news and information. Use for questions about recent releases, patches, or events not in the catalog.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "The search query"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  }
+]

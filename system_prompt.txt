@@ -1,0 +1,1 @@
+Route the request to one tool. Tools: search_games(query, limit?) = catalog: games, prices, stock, tags. lookup_my_orders(orderNo?) = THIS user's own orders, payment status, activation keys, refund status. web_search(query) = news, patches, DLC, reviews, sales outside the catalog. If no tool is needed, answer: none

@@ -1,0 +1,150 @@
+{"idx": 0, "tool": "lookup_my_orders", "args": {}}
+{"idx": 1, "tool": "none", "args": {}}
+{"idx": 2, "tool": "search_games", "args": {"query": "indie"}}
+{"idx": 3, "tool": "none", "args": {}}
+{"idx": 4, "tool": "lookup_my_orders", "args": {}}
+{"idx": 5, "tool": "none", "args": {}}
+{"idx": 6, "tool": "none", "args": {}}
+{"idx": 7, "tool": "lookup_my_orders", "args": {}}
+{"idx": 8, "tool": "lookup_my_orders", "args": {"orderNo": "SL17856858586661F1924"}}
+{"idx": 9, "tool": "lookup_my_orders", "args": {"orderNo": "SL1785163245006917E13"}}
+{"idx": 10, "tool": "web_search", "args": {"query": "Elden Realms 好评还是差评"}}
+{"idx": 11, "tool": "search_games", "args": {"query": "科幻"}}
+{"idx": 12, "tool": "lookup_my_orders", "args": {}}
+{"idx": 13, "tool": "search_games", "args": {"query": "奇幻"}}
+{"idx": 14, "tool": "search_games", "args": {"query": "Pixel Hollow"}}
+{"idx": 15, "tool": "web_search", "args": {"query": "帮我看看，Galaxy Command 打折过吗，历史最低价多少谢谢"}}
+{"idx": 16, "tool": "web_search", "args": {"query": "hey, when is Dragon Tactics 2 coming out?"}}
+{"idx": 17, "tool": "web_search", "args": {"query": "just wondering, what's in the latest Elden Realms patch"}}
+{"idx": 18, "tool": "none", "args": {}}
+{"idx": 19, "tool": "lookup_my_orders", "args": {}}
+{"idx": 20, "tool": "none", "args": {}}
+{"idx": 21, "tool": "none", "args": {}}
+{"idx": 22, "tool": "web_search", "args": {"query": "Elden Realms 打折过吗，历史最低价多少"}}
+{"idx": 23, "tool": "search_games", "args": {"query": "平台跳跃"}}
+{"idx": 24, "tool": "web_search", "args": {"query": "any news from FromForge, thanks!"}}
+{"idx": 25, "tool": "web_search", "args": {"query": "Dragon Tactics 有 DLC 吗"}}
+{"idx": 26, "tool": "none", "args": {}}
+{"idx": 27, "tool": "search_games", "args": {"query": "Pixel Hollow"}}
+{"idx": 28, "tool": "lookup_my_orders", "args": {"orderNo": "SL178516333124269B189"}}
+{"idx": 29, "tool": "lookup_my_orders", "args": {}}
+{"idx": 30, "tool": "search_games", "args": {"query": "$60"}}
+{"idx": 31, "tool": "search_games", "args": {"query": "Pixel Hollow"}}
+{"idx": 32, "tool": "search_games", "args": {"query": "Pixel Hollow"}}
+{"idx": 33, "tool": "none", "args": {}}
+{"idx": 34, "tool": "search_games", "args": {"query": "Dragon Tactics"}}
+{"idx": 35, "tool": "none", "args": {}}
+{"idx": 36, "tool": "search_games", "args": {"query": "太空"}}
+{"idx": 37, "tool": "web_search", "args": {"query": "Dragon Tactics 的评价怎么样，急"}}
+{"idx": 38, "tool": "lookup_my_orders", "args": {"orderNo": "SL1785163245006917E13"}}
+{"idx": 39, "tool": "web_search", "args": {"query": "just wondering, what's in the latest Pixel Hollow patch please"}}
+{"idx": 40, "tool": "web_search", "args": {"query": "hey, any new pixel art releases this year please"}}
+{"idx": 41, "tool": "lookup_my_orders", "args": {"orderNo": "SL1785163245006917E13"}}
+{"idx": 42, "tool": "search_games", "args": {"query": "平台跳跃"}}
+{"idx": 43, "tool": "web_search", "args": {"query": "Dragon Tactics 好评还是差评"}}
+{"idx": 44, "tool": "search_games", "args": {"query": "Elden Realms"}}
+{"idx": 45, "tool": "lookup_my_orders", "args": {}}
+{"idx": 46, "tool": "web_search", "args": {"query": "when is the next Steam sale, thanks!"}}
+{"idx": 47, "tool": "lookup_my_orders", "args": {}}
+{"idx": 48, "tool": "web_search", "args": {"query": "Dragon Tactics 什么时候出续作"}}
+{"idx": 49, "tool": "lookup_my_orders", "args": {"orderNo": "SL178516330329131E717"}}
+{"idx": 50, "tool": "lookup_my_orders", "args": {}}
+{"idx": 51, "tool": "none", "args": {}}
+{"idx": 52, "tool": "web_search", "args": {"query": "你好，Pixel Hollow 的评价怎么样"}}
+{"idx": 53, "tool": "search_games", "args": {"query": "Galaxy Command"}}
+{"idx": 54, "tool": "search_games", "args": {"query": "RPG"}}
+{"idx": 55, "tool": "none", "args": {}}
+{"idx": 56, "tool": "search_games", "args": {"query": "Dragon Tactics Galaxy Command"}}
+{"idx": 57, "tool": "none", "args": {}}
+{"idx": 58, "tool": "lookup_my_orders", "args": {}}
+{"idx": 59, "tool": "lookup_my_orders", "args": {"orderNo": "SL178516330329131E717"}}
+{"idx": 60, "tool": "none", "args": {}}
+{"idx": 61, "tool": "none", "args": {}}
+{"idx": 62, "tool": "lookup_my_orders", "args": {}}
+{"idx": 63, "tool": "lookup_my_orders", "args": {"orderNo": "SL1785163245006917E13"}}
+{"idx": 64, "tool": "search_games", "args": {"query": "roguelike"}}
+{"idx": 65, "tool": "web_search", "args": {"query": "Elden Realms 有多人模式吗"}}
+{"idx": 66, "tool": "web_search", "args": {"query": "问一下，Dragon Tactics 最近更新了什么，谢谢"}}
+{"idx": 67, "tool": "none", "args": {}}
+{"idx": 68, "tool": "none", "args": {}}
+{"idx": 69, "tool": "none", "args": {}}
+{"idx": 70, "tool": "none", "args": {}}
+{"idx": 71, "tool": "search_games", "args": {"query": "Pixel Hollow"}}
+{"idx": 72, "tool": "web_search", "args": {"query": "麻烦问一下，Galaxy Command 能在 Switch 上玩吗，急"}}
+{"idx": 73, "tool": "lookup_my_orders", "args": {"orderNo": "SL1785163331229292098"}}
+{"idx": 74, "tool": "web_search", "args": {"query": "请问Dragon Tactics 最近更新了什么，谢谢"}}
+{"idx": 75, "tool": "none", "args": {}}
+{"idx": 76, "tool": "search_games", "args": {"query": "有打折的游戏吗"}}
+{"idx": 77, "tool": "search_games", "args": {"query": "TinyPixel"}}
+{"idx": 78, "tool": "lookup_my_orders", "args": {}}
+{"idx": 79, "tool": "search_games", "args": {"query": "Galaxy Command"}}
+{"idx": 80, "tool": "web_search", "args": {"query": "问一下，Galaxy Command 的评价怎么样谢谢"}}
+{"idx": 81, "tool": "lookup_my_orders", "args": {}}
+{"idx": 82, "tool": "search_games", "args": {"query": "list everything you sell"}}
+{"idx": 83, "tool": "search_games", "args": {"query": "Pixel Hollow"}}
+{"idx": 84, "tool": "web_search", "args": {"query": "现在游戏圈有什么大新闻？"}}
+{"idx": 85, "tool": "search_games", "args": {"query": "Dragon Tactics"}}
+{"idx": 86, "tool": "search_games", "args": {"query": "NovaByte"}}
+{"idx": 87, "tool": "web_search", "args": {"query": "今年 TGA 提名有哪些谢谢"}}
+{"idx": 88, "tool": "web_search", "args": {"query": "Pixel Hollow 有中文吗"}}
+{"idx": 89, "tool": "lookup_my_orders", "args": {}}
+{"idx": 90, "tool": "none", "args": {}}
+{"idx": 91, "tool": "search_games", "args": {"query": "space sim"}}
+{"idx": 92, "tool": "search_games", "args": {"query": "Elden Realms"}}
+{"idx": 93, "tool": "web_search", "args": {"query": "你好，今年 TGA 提名有哪些呀"}}
+{"idx": 94, "tool": "none", "args": {}}
+{"idx": 95, "tool": "none", "args": {}}
+{"idx": 96, "tool": "search_games", "args": {"query": "soulslike"}}
+{"idx": 97, "tool": "search_games", "args": {"query": "Galaxy Command"}}
+{"idx": 98, "tool": "lookup_my_orders", "args": {"orderNo": "SL178516330329131E717"}}
+{"idx": 99, "tool": "none", "args": {}}
+{"idx": 100, "tool": "search_games", "args": {"query": "100 元"}}
+{"idx": 101, "tool": "web_search", "args": {"query": "Dragon Tactics 有中文吗"}}
+{"idx": 102, "tool": "web_search", "args": {"query": "any news from FromForge"}}
+{"idx": 103, "tool": "lookup_my_orders", "args": {"orderNo": "SL1785163245006917E13"}}
+{"idx": 104, "tool": "lookup_my_orders", "args": {}}
+{"idx": 105, "tool": "web_search", "args": {"query": "hey, is Elden Realms any good thanks"}}
+{"idx": 106, "tool": "none", "args": {}}
+{"idx": 107, "tool": "lookup_my_orders", "args": {}}
+{"idx": 108, "tool": "lookup_my_orders", "args": {}}
+{"idx": 109, "tool": "none", "args": {}}
+{"idx": 110, "tool": "lookup_my_orders", "args": {"orderNo": "SL178516333124269B189"}}
+{"idx": 111, "tool": "web_search", "args": {"query": "any news from TinyPixel"}}
+{"idx": 112, "tool": "lookup_my_orders", "args": {}}
+{"idx": 113, "tool": "search_games", "args": {"query": "4X"}}
+{"idx": 114, "tool": "lookup_my_orders", "args": {"orderNo": "SL1785163331229292098"}}
+{"idx": 115, "tool": "web_search", "args": {"query": "hi, what games came out recently, thanks!"}}
+{"idx": 116, "tool": "none", "args": {}}
+{"idx": 117, "tool": "none", "args": {}}
+{"idx": 118, "tool": "lookup_my_orders", "args": {"orderNo": "SL178516333124269B189"}}
+{"idx": 119, "tool": "lookup_my_orders", "args": {}}
+{"idx": 120, "tool": "none", "args": {}}
+{"idx": 121, "tool": "web_search", "args": {"query": "historical low price for Galaxy Command"}}
+{"idx": 122, "tool": "lookup_my_orders", "args": {}}
+{"idx": 123, "tool": "search_games", "args": {"query": "Pixel Hollow"}}
+{"idx": 124, "tool": "web_search", "args": {"query": "how long does Dragon Tactics take to beat please"}}
+{"idx": 125, "tool": "none", "args": {}}
+{"idx": 126, "tool": "search_games", "args": {"query": "which game is the most expensive"}}
+{"idx": 127, "tool": "none", "args": {}}
+{"idx": 128, "tool": "search_games", "args": {"query": "类魂"}}
+{"idx": 129, "tool": "search_games", "args": {"query": "TinyPixel"}}
+{"idx": 130, "tool": "web_search", "args": {"query": "reviews for Elden Realms"}}
+{"idx": 131, "tool": "search_games", "args": {"query": "太空 科幻"}}
+{"idx": 132, "tool": "web_search", "args": {"query": "最近有什么新游戏发布"}}
+{"idx": 133, "tool": "web_search", "args": {"query": "TinyPixel 的新作有消息了吗呀"}}
+{"idx": 134, "tool": "lookup_my_orders", "args": {}}
+{"idx": 135, "tool": "none", "args": {}}
+{"idx": 136, "tool": "web_search", "args": {"query": "quick question — historical low price for Galaxy Command thanks"}}
+{"idx": 137, "tool": "web_search", "args": {"query": "when is the next Steam sale please"}}
+{"idx": 138, "tool": "web_search", "args": {"query": "那个，现在游戏圈有什么大新闻"}}
+{"idx": 139, "tool": "web_search", "args": {"query": "hi, what's in the latest Dragon Tactics patch"}}
+{"idx": 140, "tool": "none", "args": {}}
+{"idx": 141, "tool": "none", "args": {}}
+{"idx": 142, "tool": "none", "args": {}}
+{"idx": 143, "tool": "search_games", "args": {"query": "Elden Realms"}}
+{"idx": 144, "tool": "none", "args": {}}
+{"idx": 145, "tool": "none", "args": {}}
+{"idx": 146, "tool": "none", "args": {}}
+{"idx": 147, "tool": "none", "args": {}}
+{"idx": 148, "tool": "search_games", "args": {"query": "NovaByte"}}
+{"idx": 149, "tool": "lookup_my_orders", "args": {}}

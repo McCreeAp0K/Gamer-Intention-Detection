@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+
+# Training outputs / model weights (regenerated on Colab, too big for git)
+out/
+*.safetensors
+*.bin
+*.gguf
+checkpoint-*/
+
+# Local model caches
+models/
+hf_cache/
