@@ -1,23 +1,17 @@
 # Colab: fine-tune the router with LoRA (step by step)
 
-Goal of this notebook: take the **base** Llama-3.2-1B, measure how well it routes
-**before** training (the baseline), LoRA-fine-tune it on our 869 examples, then
-measure **after** — on the same 150-example eval set, with the same script. The
-before→after jump is the headline result.
+Goal of this notebook: take the **base** Qwen2.5-1.5B-Instruct, measure how well it
+routes **before** training (the baseline), LoRA-fine-tune it on our 869 examples,
+then measure **after** — on the same 150-example eval set, with the same script.
+The before→after jump is the headline result.
+
+We use **Qwen2.5-1.5B-Instruct**: fully open (Apache-2.0, **not gated — no license
+to accept, no token needed**) and strong at Chinese, which suits a dataset that's
+~54% Chinese.
 
 Everything runs on Colab's **free T4 GPU**. Total time ≈ 20–30 min.
 
 ---
-
-## Before you start (one-time, in your browser)
-
-Llama-3.2 is a **gated** model — Meta requires you to accept a license.
-
-1. Log in to https://huggingface.co
-2. Open https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct and click
-   **"Agree and access repository"**. Approval is usually instant.
-3. Create a token: https://huggingface.co/settings/tokens → **New token** →
-   type **Read** → copy it (starts with `hf_...`). You'll paste it in Cell 3.
 
 ## Set the runtime to GPU
 
@@ -51,23 +45,20 @@ This also installs `transformers`, `peft`, and `torch` that our eval script uses
 If the repo is **private**, this 404s — either make it public on GitHub, or clone
 with a token: `!git clone https://<GH_USER>:<GH_TOKEN>@github.com/McCreeAp0K/Gamer-Intention-Detection.git`
 
-## Cell 3 — log in to Hugging Face (to download the gated model)
+## Cell 3 — (skipped) no Hugging Face login needed
 
-```python
-from huggingface_hub import login
-login()   # paste the hf_... token from the prep step
-```
+Qwen2.5 is open, so there's no gated download and no token step. Move on.
 
 ## Cell 4 — BASELINE: base model, zero-shot (before any training)
 
 ```python
-!python colab/eval_hf.py --model meta-llama/Llama-3.2-1B-Instruct
+!python colab/eval_hf.py --model Qwen/Qwen2.5-1.5B-Instruct
 ```
-This downloads Llama-3.2-1B (~2.5 GB) and routes all 150 eval utterances with the
-**untrained** model. **Write this number down** — it's the "before". A 1B base
+This downloads Qwen2.5-1.5B (~3 GB) and routes all 150 eval utterances with the
+**untrained** model. **Write this number down** — it's the "before". A small base
 model typically lands well below the fine-tuned score (and often ignores the JSON
-format entirely, which the lenient parser still tries to credit). This is the
-number the fine-tune has to beat, and the gap you'll show on your résumé.
+format, which the lenient parser still tries to credit). This is the number the
+fine-tune has to beat, and the gap you'll show on your résumé.
 
 ## Cell 5 — TRAIN the LoRA adapter
 
@@ -87,7 +78,7 @@ Image("out/steamlite-router-lora/training_loss.png")
 ## Cell 6 — AFTER: evaluate the fine-tuned model
 
 ```python
-!python colab/eval_hf.py --model meta-llama/Llama-3.2-1B-Instruct \
+!python colab/eval_hf.py --model Qwen/Qwen2.5-1.5B-Instruct \
     --adapter out/steamlite-router-lora
 ```
 Same 150 examples, same script — now with the LoRA adapter loaded. Compare tool
@@ -95,9 +86,9 @@ accuracy and the confusion matrix against Cell 4. This before→after pair is yo
 result.
 
 **Reference target:** Claude Opus 4.8 zero-shot scores **98.7%** tool accuracy on
-this exact eval set (`baseline/preds_opus.jsonl`). If the fine-tuned 1B approaches
-that, the story is "a 1B model matches a frontier model on routing, at ~1/10th the
-tokens and a fraction of the cost/latency."
+this exact eval set (`baseline/preds_opus.jsonl`). If the fine-tuned 1.5B approaches
+that, the story is "a 1.5B model matches a frontier model on routing, at ~1/10th
+the tokens and a fraction of the cost/latency."
 
 ## Cell 7 — download the adapter (to serve locally later)
 
@@ -127,8 +118,8 @@ images make the README look like real work, because it is.
 ## If something breaks
 
 Copy the full error back to Claude. Common ones:
-- **`GatedRepoError` / 401** on Cell 4 → you didn't accept the license or the token
-  is wrong. Redo the prep step.
 - **OOM** during training → lower `per_device_train_batch_size` to 4 in
   `llama_factory_lora_t4.yaml`.
 - **`llamafactory-cli: not found`** → Cell 1 didn't finish; rerun it.
+- **`KeyError: 'qwen'` / template not found** → the LLaMA-Factory install is stale;
+  rerun Cell 1 (needs a version that ships the `qwen` template — any recent one does).

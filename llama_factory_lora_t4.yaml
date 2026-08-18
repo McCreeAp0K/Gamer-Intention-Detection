@@ -2,13 +2,18 @@
 #
 #   llamafactory-cli train llama_factory_lora_t4.yaml
 #
+# Base model: Qwen2.5-1.5B-Instruct — open (Apache-2.0, NOT gated, no HF license
+# needed) and strong at Chinese (this dataset is ~54% Chinese). Swap to
+# Qwen/Qwen2.5-0.5B-Instruct (faster) or Qwen/Qwen2.5-3B-Instruct (stronger) by
+# changing model_name_or_path alone — the `qwen` template covers all of them.
+#
 # Differences from llama_factory_lora.yaml:
 #   * dataset = steamlite_router_json  (plain-JSON assistant output, not native
 #     tool_calls) — robust to serve and trivial to score with colab/eval_hf.py
 #   * fp16 instead of bf16 — the T4 GPU has no bf16 support
 
 ### model
-model_name_or_path: meta-llama/Llama-3.2-1B-Instruct
+model_name_or_path: Qwen/Qwen2.5-1.5B-Instruct
 trust_remote_code: true
 
 ### method
@@ -23,7 +28,7 @@ lora_target: q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj
 ### dataset
 dataset: steamlite_router_json
 dataset_dir: .
-template: llama3
+template: qwen
 cutoff_len: 512
 max_samples: 100000
 overwrite_cache: true

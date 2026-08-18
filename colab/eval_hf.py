@@ -9,10 +9,10 @@ against gold. The SAME script measures the base-model zero-shot baseline and the
 fine-tuned model — that before/after comparison is the whole point.
 
     # 1) base-model zero-shot baseline (the number fine-tuning has to beat)
-    python colab/eval_hf.py --model meta-llama/Llama-3.2-1B-Instruct
+    python colab/eval_hf.py --model Qwen/Qwen2.5-1.5B-Instruct
 
     # 2) after LoRA fine-tuning
-    python colab/eval_hf.py --model meta-llama/Llama-3.2-1B-Instruct \
+    python colab/eval_hf.py --model Qwen/Qwen2.5-1.5B-Instruct \
         --adapter out/steamlite-router-lora
 
 Requires: transformers, peft, torch  (all pulled in by the LLaMA-Factory install)
@@ -60,7 +60,7 @@ def parse_output(text):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="meta-llama/Llama-3.2-1B-Instruct")
+    ap.add_argument("--model", default="Qwen/Qwen2.5-1.5B-Instruct")
     ap.add_argument("--adapter", default=None, help="path to a trained LoRA adapter")
     ap.add_argument("--data", default=str(ROOT / "eval.jsonl"))
     ap.add_argument("--limit", type=int, default=0, help="0 = all rows")
