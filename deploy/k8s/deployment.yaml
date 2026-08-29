@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: steamlite-router
+  labels:
+    app: steamlite-router
+spec:
+  replicas: 1                       # one GPU EC2 = one replica (1 pod per GPU)
+  selector:
+    matchLabels:
+      app: steamlite-router
+  template:
+    metadata:
+      labels:
+        app: steamlite-router
+    spec:
+      containers:
+        - name: vllm
+          image: steamlite-router:latest    # <- your built image (or the ECR URI)
+          imagePullPolicy: IfNotPresent      # Never if you built the image on the node
+          ports:
+            - containerPort: 8000
+          resources:
+            limits:
+              nvidia.com/gpu: 1              # requires the NVIDIA device plugin on the cluster
+              memory: "16Gi"
+              cpu: "4"
+            requests:
+              memory: "8Gi"
+              cpu: "2"
+          env:
+            - name: HF_HOME
+              value: /root/.cache/huggingface
+            # Optional: raises HF download rate limits. Create the secret first:
+            #   kubectl create secret generic hf-token --from-literal=token=hf_xxx
+            # - name: HUGGING_FACE_HUB_TOKEN
+            #   valueFrom:
+            #     secretKeyRef: { name: hf-token, key: token }
+          volumeMounts:
+            - name: hf-cache
+              mountPath: /root/.cache/huggingface
+            - name: shm                       # vLLM needs a large /dev/shm
+              mountPath: /dev/shm
+          # Base model download + load takes a while on first boot — give it room.
+          startupProbe:
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 10
+            failureThreshold: 60              # up to ~10 min to become ready
+          readinessProbe:
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 20
+            failureThreshold: 6
+      volumes:
+        - name: hf-cache
+          emptyDir: {}                        # swap for a PVC to persist the base model across restarts
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi

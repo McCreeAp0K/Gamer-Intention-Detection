@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: steamlite-router
+  labels:
+    app: steamlite-router
+spec:
+  type: ClusterIP                     # in-cluster only; use LoadBalancer/Ingress to expose externally
+  selector:
+    app: steamlite-router
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+# In-cluster clients (e.g. the Steamlite Java app) reach it at:
+#   http://steamlite-router.<namespace>.svc.cluster.local:8000/v1
